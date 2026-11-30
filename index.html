@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUSAB | Rajshahi University Students' Association</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <style>
+    .nav-active { color: #065f46; font-weight: 700; border-bottom: 2px solid #065f46; }
+    .tab-active { background-color: #065f46; color: #ffffff; border-color: #065f46; }
+    .page-view { display: none; animation: fadeIn 0.2s ease-in-out; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"></script>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left">
+        <span class="w-9 h-9 rounded-lg bg-emerald-800 text-white font-bold flex items-center justify-center text-lg">R</span>
+        <div>
+          <span class="font-extrabold text-xl tracking-tight text-emerald-900">RUSAB</span>
+          <span class="hidden sm:block text-xs text-slate-500 -mt-1">Students' Association</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 h-full">
+        <button onclick="navigate('home')" data-nav="home" class="nav-link h-full flex items-center hover:text-emerald-700">Home</button>
+        <button onclick="navigate('about')" data-nav="about" class="nav-link h-full flex items-center hover:text-emerald-700">About Us</button>
+        <button onclick="navigate('updates')" data-nav="updates" class="nav-link h-full flex items-center hover:text-emerald-700">Updates</button>
+        <button onclick="navigate('events')" data-nav="events" class="nav-link h-full flex items-center hover:text-emerald-700">Events</button>
+        <button onclick="navigate('directory')" data-nav="directory" class="nav-link h-full flex items-center hover:text-emerald-700">Alumni & Members</button>
+        <button onclick="navigate('admission')" data-nav="admission" class="nav-link h-full flex items-center hover:text-emerald-700">Admission Prep</button>
+        <button onclick="navigate('analytics')" data-nav="analytics" class="nav-link h-full flex items-center hover:text-emerald-700">Analytics</button>
+        <button onclick="navigate('media')" data-nav="media" class="nav-link h-full flex items-center hover:text-emerald-700">Media</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="navigate('contact')" class="px-3.5 py-2 rounded-lg bg-emerald-800 text-white text-sm font-semibold hover:bg-emerald-700 transition">Contact Us</button>
+        <!-- Mobile Menu Button -->
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium">
+      <button onclick="navigate('home')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">Home</button>
+      <button onclick="navigate('about')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">About Us</button>
+      <button onclick="navigate('updates')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">Updates</button>
+      <button onclick="navigate('events')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">Events</button>
+      <button onclick="navigate('directory')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">Alumni & Members</button>
+      <button onclick="navigate('admission')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">Admission Prep</button>
+      <button onclick="navigate('analytics')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">Analytics</button>
+      <button onclick="navigate('media')" class="text-left py-1.5 px-2 rounded hover:bg-slate-100">Media & Social</button>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ==================== PAGE 1: MINIMAL HOME ==================== -->
+    <section id="page-home" class="page-view active">
+      <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-600 text-emerald-200 text-xs font-semibold uppercase">
+              Unity • Mentorship • Excellence
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+              Rajshahi University Students' Association (RUSAB)
+            </h1>
+            <p class="text-emerald-100/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Connecting current students, alumni, and future RU admission candidates through mentorship, emergency blood support, and campus networking.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="navigate('directory')" class="px-5 py-3 rounded-xl bg-white text-emerald-950 font-bold text-sm hover:bg-emerald-50 transition">Alumni Directory</button>
+              <button onclick="navigate('admission')" class="px-5 py-3 rounded-xl bg-emerald-800/70 border border-emerald-500 text-white font-semibold text-sm hover:bg-emerald-800 transition">Admission Prep Hub</button>
+              <a id="member-form-btn" href="#" target="_blank" class="px-5 py-3 rounded-xl border border-amber-400/70 text-amber-200 font-semibold text-sm hover:bg-amber-400/10 transition">+ Join RUSAB</a>
+            </div>
+          </div>
+
+          <!-- 4 Quick Live Stats -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div onclick="navigate('directory')" class="cursor-pointer bg-white/10 hover:bg-white/15 transition border border-white/15 rounded-2xl p-5">
+              <p class="text-emerald-200 text-xs uppercase font-semibold">Verified Members</p>
+              <p id="stat-total-members" class="text-3xl sm:text-4xl font-extrabold mt-1">0</p>
+            </div>
+            <div onclick="navigate('directory')" class="cursor-pointer bg-white/10 hover:bg-white/15 transition border border-white/15 rounded-2xl p-5">
+              <p class="text-emerald-200 text-xs uppercase font-semibold">Alumni Network</p>
+              <p id="stat-alumni-count" class="text-3xl sm:text-4xl font-extrabold mt-1">0</p>
+            </div>
+            <div onclick="navigate('events')" class="cursor-pointer bg-white/10 hover:bg-white/15 transition border border-white/15 rounded-2xl p-5">
+              <p class="text-emerald-200 text-xs uppercase font-semibold">Upcoming Events</p>
+              <p id="stat-upcoming-events" class="text-3xl sm:text-4xl font-extrabold mt-1">0</p>
+            </div>
+            <div onclick="navigate('admission')" class="cursor-pointer bg-white/10 hover:bg-white/15 transition border border-white/15 rounded-2xl p-5">
+              <p class="text-emerald-200 text-xs uppercase font-semibold">Prep Resources</p>
+              <p id="stat-prep-count" class="text-3xl sm:text-4xl font-extrabold mt-1">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Home Preview: Top 3 Notices + Next Event -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-slate-900">Recent Notices</h2>
+            <button onclick="navigate('updates')" class="text-sm font-semibold text-emerald-700 hover:underline">All Updates →</button>
+          </div>
+          <div id="home-updates-preview" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-slate-900">Next Upcoming Event</h2>
+            <button onclick="navigate('events')" class="text-sm font-semibold text-emerald-700 hover:underline">All Events →</button>
+          </div>
+          <div id="home-event-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: ABOUT US ==================== -->
+    <section id="page-about" class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Who We Are</span>
+        <h1 class="text-3xl font-extrabold text-slate-900 mt-1">About RUSAB</h1>
+        <p class="text-slate-600 mt-4 leading-relaxed">
+          RUSAB is a non-political student welfare and alumni networking organization dedicated to supporting students from our community studying at the University of Rajshahi. From admission test accommodation to career mentorship and emergency medical aid, we stand beside every member.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-lg text-emerald-900 mb-2">🎓 Admission Support</h3>
+          <p class="text-sm text-slate-600">Free unit-wise guidelines, question banks, and accommodation help during RU admission exams.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-lg text-emerald-900 mb-2">🤝 Alumni Mentorship</h3>
+          <p class="text-sm text-slate-600">Connecting graduating students with seniors working across BCS, tech, research, and corporate sectors.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-lg text-emerald-900 mb-2">🩸 Emergency Blood Bank</h3>
+          <p class="text-sm text-slate-600">Instant searchable directory of verified student blood donors in Rajshahi Medical College & campus.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: UPDATES ==================== -->
+    <section id="page-updates" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Updates & Notice Board</h1>
+      <p class="text-slate-500 text-sm mb-8">Official announcements, emergency blood requests, and committee circulars.</p>
+      <div id="updates-grid" class="grid md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: EVENTS ==================== -->
+    <section id="page-events" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-extrabold text-slate-900">Events & Programs</h1>
+          <p class="text-slate-500 text-sm">Automatically sorted into Upcoming and Past archives by date.</p>
+        </div>
+        <div class="inline-flex rounded-xl border border-slate-200 p-1 bg-slate-100">
+          <button onclick="filterEvents('upcoming')" id="btn-evt-upcoming" class="px-4 py-1.5 rounded-lg text-sm font-semibold tab-active">Upcoming</button>
+          <button onclick="filterEvents('past')" id="btn-evt-past" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600">Past Events</button>
+        </div>
+      </div>
+      <div id="events-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== PAGE 5: ALUMNI & MEMBERS ==================== -->
+    <section id="page-directory" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-3xl font-extrabold text-slate-900">Alumni & Members Directory</h1>
+          <p class="text-slate-500 text-sm">Filter by role, academic session, department, or emergency blood group.</p>
+        </div>
+        <a id="member-form-btn-2" href="#" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-sm font-semibold hover:bg-emerald-700">+ Add Your Profile</a>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <input id="search-member" type="text" placeholder="Search name, org, dept..." class="lg:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700" />
+        <select id="filter-role" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          <option value="">All Roles</option>
+          <option value="Alumni">Alumni</option>
+          <option value="Executive Committee">Executive Committee</option>
+          <option value="General Member">General Member</option>
+        </select>
+        <select id="filter-session" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          <option value="">All Sessions</option>
+        </select>
+        <select id="filter-blood" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          <option value="">Any Blood Group</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+      <div id="members-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ==================== PAGE 6: ADMISSION PREP ==================== -->
+    <section id="page-admission" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">RU Admission Helpdesk</span>
+          <h1 class="text-3xl font-extrabold text-slate-900">Admission Info & Preparation</h1>
+          <p class="text-slate-600 text-sm">Unit-wise syllabi, past question banks, circulars, and mentor guidelines.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterAdmission('ALL')" class="adm-tab px-3.5 py-1.5 rounded-lg border text-xs font-semibold tab-active">All Units</button>
+          <button onclick="filterAdmission('General Info')" class="adm-tab px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">General Info</button>
+          <button onclick="filterAdmission('Unit A')" class="adm-tab px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">Unit A</button>
+          <button onclick="filterAdmission('Unit B')" class="adm-tab px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">Unit B</button>
+          <button onclick="filterAdmission('Unit C')" class="adm-tab px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">Unit C</button>
+        </div>
+      </div>
+      <div id="admission-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== PAGE 7: ANALYTICS ==================== -->
+    <section id="page-analytics" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-2">RUSAB Live Analytics</h1>
+      <p class="text-slate-500 text-sm mb-8">Real-time charts generated automatically from our member database.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-800 mb-4">Members by Department</h3>
+          <div class="h-72 flex items-center justify-center"><canvas id="deptChart"></canvas></div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-800 mb-4">Blood Donor Availability</h3>
+          <div class="h-72 flex items-center justify-center"><canvas id="bloodChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: MEDIA & SOCIAL ==================== -->
+    <section id="page-media" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-2">YouTube & Facebook Feed</h1>
+      <p class="text-slate-500 text-sm mb-8">Watch admission seminars and follow live updates from our official Facebook Page.</p>
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8">
+          <h3 class="font-bold text-lg text-slate-800 mb-4">YouTube Video Library</h3>
+          <div id="videos-grid" class="grid sm:grid-cols-2 gap-5"></div>
+        </div>
+        <div class="lg:col-span-4">
+          <h3 class="font-bold text-lg text-slate-800 mb-4">Official Facebook Page</h3>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 flex justify-center overflow-hidden">
+            <div class="fb-page"
+                 data-href="https://www.facebook.com/facebook"
+                 data-tabs="timeline,events"
+                 data-width="380"
+                 data-height="500"
+                 data-small-header="false"
+                 data-adapt-container-width="true"
+                 data-hide-cover="false"
+                 data-show-facepile="true">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: CONTACT US ==================== -->
+    <section id="page-contact" class="page-view max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Contact RUSAB</h1>
+      <p class="text-slate-500 text-sm mb-8">Reach out for admission guidance, blood emergency support, or alumni verification.</p>
+      <div class="grid md:grid-cols-5 gap-8 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="md:col-span-2 space-y-4 text-sm text-slate-600">
+          <div>
+            <p class="font-bold text-slate-900">Campus Helpdesk</p>
+            <p>University of Rajshahi, Rajshahi-6205</p>
+          </div>
+          <div>
+            <p class="font-bold text-slate-900">Official Email</p>
+            <p>info@rusab-example.org</p>
+          </div>
+          <div>
+            <p class="font-bold text-slate-900">Social Media</p>
+            <p>facebook.com/rusab</p>
+          </div>
+        </div>
+        <form action="https://api.web3forms.com/submit" method="POST" class="md:col-span-3 space-y-4">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="text" name="name" required placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700" />
+          <input type="email" name="email" required placeholder="Your Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700" />
+          <textarea name="message" rows="4" required placeholder="Write your message or admission query..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-sm transition">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- COMPACT FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 py-6 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-4">
+      <span>© 2026 RUSAB — Rajshahi University Students' Association.</span>
+      <div class="flex gap-4">
+        <button onclick="navigate('about')" class="hover:text-white">About</button>
+        <button onclick="navigate('directory')" class="hover:text-white">Directory</button>
+        <button onclick="navigate('admission')" class="hover:text-white">Admission</button>
+        <button onclick="navigate('contact')" class="hover:text-white">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- YOUTUBE LIGHTBOX MODAL -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeVideo()">
+    <div class="bg-black rounded-2xl overflow-hidden w-full max-w-3xl aspect-video relative shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeVideo()" class="absolute top-3 right-3 z-10 bg-white/20 hover:bg-white/40 text-white rounded-full w-8 h-8 font-bold">✕</button>
+      <iframe id="video-frame" class="w-full h-full" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      MEMBER_FORM_URL: "https://forms.gle/VDCSkhKU7xGTc5N37",
+      CSV_URLS: {
+        members: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8ijKxtl0cUuRttQ03bfooSZfLpZ2iQiVHtIDTm7wxyNEVhRopoN_rPEUIYcVQUPViq4l3KobrR_Tg/pub?gid=1561147389&single=true&output=csv",
+        events: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8ijKxtl0cUuRttQ03bfooSZfLpZ2iQiVHtIDTm7wxyNEVhRopoN_rPEUIYcVQUPViq4l3KobrR_Tg/pub?gid=1542987474&single=true&output=csv",
+        updates: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8ijKxtl0cUuRttQ03bfooSZfLpZ2iQiVHtIDTm7wxyNEVhRopoN_rPEUIYcVQUPViq4l3KobrR_Tg/pub?gid=778327207&single=true&output=csv",
+        admission_prep: "https://docs.google.com/spreadsheets/d/e/.../pub?gid=345678&single=true&output=csv",
+        videos: "https://docs.google.com/spreadsheets/d/e/.../pub?gid=456789&single=true&output=csv"
+      }
+    };
+
+    const DEMO_DATA = {
+      members: [
+        { full_name: "M Taufiqul Islam Roudro", role_type: "Executive Committee", session: "2020-21", department: "CSE", blood_group: "O+", current_org: "University of Rajshahi", photo_url: "", social_link: "#", approved: "TRUE" },
+        { full_name: "Dr. Farhana Rahman", role_type: "Alumni", session: "2012-13", department: "Pharmacy", blood_group: "A+", current_org: "Senior Researcher, Dhaka", photo_url: "", social_link: "#", approved: "TRUE" },
+        { full_name: "Tanvir Ahmed", role_type: "Alumni", session: "2015-16", department: "EEE", blood_group: "B+", current_org: "Power Grid Company", photo_url: "", social_link: "#", approved: "TRUE" },
+        { full_name: "Nusrat Jahan", role_type: "General Member", session: "2022-23", department: "Economics", blood_group: "O-", current_org: "Taposi Rabeya Hall, RU", photo_url: "", social_link: "#", approved: "TRUE" }
+      ],
+      events: [
+        { event_id: "EVT-01", title: "RUSAB Freshers' Reception & Cultural Night 2026", event_date: "2026-12-20", location: "Kazi Nazrul Islam Auditorium, RU", summary: "Welcoming newly admitted students with cultural performances, crest distribution, and alumni networking.", banner_url: "", reg_link: "#" },
+        { event_id: "EVT-02", title: "RU Admission Guidance Seminar", event_date: "2026-08-15", location: "Town Hall Auditorium", summary: "Unit-wise strategy workshop conducted by top merit-list mentors.", banner_url: "", reg_link: "" }
+      ],
+      updates: [
+        { date: "2026-11-28", category: "Urgent", headline: "Emergency O- Blood Needed at RMCH", details: "A patient at Rajshahi Medical College Hospital urgently needs 2 bags of O- blood.", attachment_url: "" },
+        { date: "2026-11-20", category: "Notice", headline: "Alumni Directory Registration Open", details: "All former and current students are requested to submit their updated details.", attachment_url: "" },
+        { date: "2026-11-10", category: "Achievement", headline: "RUSAB Debate Team Wins Inter-District Cup", details: "Congratulations to our debating squad for securing the championship trophy.", attachment_url: "" }
+      ],
+      admission_prep: [
+        { unit: "Unit C", resource_type: "Question Bank", title: "RU C-Unit (Science) Last 5 Years Solved PDF", description: "Complete question bank with shortcut math and physics explanations.", file_url: "#" },
+        { unit: "Unit A", resource_type: "Syllabus", title: "Unit A (Arts & Social Science) Marks Distribution", description: "Detailed breakdown of Bangla, English, and General Knowledge topics.", file_url: "#" },
+        { unit: "General Info", resource_type: "Guideline", title: "Rajshahi University Accommodation & Seat Plan Tips", description: "Essential checklist for candidates traveling to Rajshahi.", file_url: "#" }
+      ],
+      videos: [
+        { title: "Rajshahi University Campus Tour & Admission Overview", youtube_id: "M7lc1UVf-VE", category: "Admission" },
+        { title: "How to Crack RU C-Unit Mathematics in 30 Days", youtube_id: "aqz-KE-bpKQ", category: "Admission" }
+      ]
+    };
+
+    let state = { members: [], events: [], updates: [], admission_prep: [], videos: [], eventTab: "upcoming", admUnit: "ALL", chartsRendered: false };
+
+    // MULTI-PAGE ROUTER
+    function navigate(pageId) {
+      if (!document.getElementById(`page-${pageId}`)) pageId = "home";
+      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+      document.getElementById(`page-${pageId}`).classList.add("active");
+
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        btn.classList.toggle("nav-active", btn.dataset.nav === pageId);
+      });
+      document.getElementById("mobile-menu").classList.add("hidden");
+      window.location.hash = pageId;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Render Chart.js only when Analytics page becomes visible so canvas sizing is exact
+      if (pageId === "analytics" && !state.chartsRendered) {
+        renderAnalytics();
+        state.chartsRendered = true;
+      }
+      // Re-parse Facebook XFBML when Media tab opens so iframe renders at full width
+      if (pageId === "media" && window.FB) {
+        window.FB.XFBML.parse();
+      }
+    }
+
+    function resolveDriveImage(url, name) {
+      if (!url) return `https://ui-avatars.com/api/?name=${encodeURIComponent(name || "R")}&background=065f46&color=fff`;
+      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+      if (url.includes("drive.google.com") && match) return `https://lh3.googleusercontent.com/d/${match[1]}`;
+      return url;
+    }
+
+    function loadTab(tabName) {
+      const url = CONFIG.CSV_URLS[tabName];
+      if (!url) return Promise.resolve(DEMO_DATA[tabName]);
+      return new Promise((resolve) => {
+        Papa.parse(url, {
+          download: true, header: true, skipEmptyLines: true,
+          complete: (res) => resolve(res.data && res.data.length ? res.data : DEMO_DATA[tabName]),
+          error: () => resolve(DEMO_DATA[tabName])
+        });
+      });
+    }
+
+    function renderHomePreviews() {
+      const badgeColors = { Urgent: "bg-rose-100 text-rose-700", Notice: "bg-amber-100 text-amber-800", Achievement: "bg-emerald-100 text-emerald-800" };
+      document.getElementById("home-updates-preview").innerHTML = state.updates.slice(0, 3).map(u => `
+        <div onclick="navigate('updates')" class="cursor-pointer bg-white p-4 rounded-xl border border-slate-200 hover:border-emerald-400 transition flex items-start justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeColors[u.category] || 'bg-slate-100 text-slate-700'}">${u.category}</span>
+            <h3 class="font-bold text-slate-900 text-sm mt-1">${u.headline}</h3>
+          </div>
+          <span class="text-xs text-slate-400 shrink-0">${u.date}</span>
+        </div>
+      `).join("");
+
+      const today = new Date().toISOString().split("T")[0];
+      const nextEvt = state.events.find(e => e.event_date >= today) || state.events[0];
+      if (nextEvt) {
+        document.getElementById("home-event-preview").innerHTML = `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg mb-2">${nextEvt.event_date}</span>
+            <h3 class="font-bold text-slate-900 text-base mb-1">${nextEvt.title}</h3>
+            <p class="text-xs text-emerald-700 font-semibold mb-2">📍 ${nextEvt.location}</p>
+            <p class="text-sm text-slate-600 mb-4">${nextEvt.summary}</p>
+            <button onclick="navigate('events')" class="w-full py-2 rounded-xl bg-emerald-800 text-white text-xs font-semibold hover:bg-emerald-700">View Event Details</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderUpdates() {
+      const badgeColors = { Urgent: "bg-rose-100 text-rose-700", Notice: "bg-amber-100 text-amber-800", Achievement: "bg-emerald-100 text-emerald-800" };
+      document.getElementById("updates-grid").innerHTML = state.updates.map(u => `
+        <article class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColors[u.category] || 'bg-slate-100 text-slate-700'}">${u.category || 'Notice'}</span>
+              <span class="text-xs text-slate-400">${u.date || ''}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">${u.headline}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${u.details}</p>
+          </div>
+          ${u.attachment_url ? `<a href="${u.attachment_url}" target="_blank" class="mt-4 inline-block text-xs font-bold text-emerald-700 hover:underline">View Attachment →</a>` : ''}
+        </article>
+      `).join("");
+    }
+
+    function filterEvents(tab) {
+      state.eventTab = tab;
+      document.getElementById("btn-evt-upcoming").className = tab === "upcoming" ? "px-4 py-1.5 rounded-lg text-sm font-semibold tab-active" : "px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600";
+      document.getElementById("btn-evt-past").className = tab === "past" ? "px-4 py-1.5 rounded-lg text-sm font-semibold tab-active" : "px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600";
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const today = new Date().toISOString().split("T")[0];
+      const filtered = state.events.filter(e => state.eventTab === "upcoming" ? (e.event_date >= today) : (e.event_date < today));
+      const container = document.getElementById("events-grid");
+      if (!filtered.length) {
+        container.innerHTML = `<p class="text-sm text-slate-500 col-span-full">No ${state.eventTab} events listed right now.</p>`;
+        return;
+      }
+      container.innerHTML = filtered.map(e => `
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="h-40 bg-emerald-900 relative overflow-hidden">
+              <img src="${resolveDriveImage(e.banner_url, e.title)}" alt="${e.title}" class="w-full h-full object-cover opacity-85" />
+              <span class="absolute top-3 left-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-2.5 py-1 rounded-lg shadow">${e.event_date}</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs font-semibold text-emerald-700 mb-1">📍 ${e.location}</p>
+              <h3 class="font-bold text-lg text-slate-900 mb-2">${e.title}</h3>
+              <p class="text-sm text-slate-600">${e.summary}</p>
+            </div>
+          </div>
+          ${(state.eventTab === "upcoming" && e.reg_link) ? `<div class="px-5 pb-5"><a href="${e.reg_link}" target="_blank" class="block text-center py-2 rounded-xl bg-emerald-800 text-white text-sm font-semibold hover:bg-emerald-700">Register Now</a></div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    function populateSessions() {
+      const sessions = [...new Set(state.members.map(m => m.session).filter(Boolean))].sort().reverse();
+      const sel = document.getElementById("filter-session");
+      sessions.forEach(s => { const opt = document.createElement("option"); opt.value = s; opt.textContent = `Session ${s}`; sel.appendChild(opt); });
+    }
+
+    function renderMembers() {
+      const q = document.getElementById("search-member").value.toLowerCase();
+      const role = document.getElementById("filter-role").value;
+      const session = document.getElementById("filter-session").value;
+      const blood = document.getElementById("filter-blood").value;
+
+      const list = state.members.filter(m =>
+        `${m.full_name} ${m.department} ${m.current_org}`.toLowerCase().includes(q) &&
+        (!role || m.role_type === role) &&
+        (!session || m.session === session) &&
+        (!blood || m.blood_group === blood)
+      );
+
+      document.getElementById("members-grid").innerHTML = list.map(m => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3.5 mb-3">
+              <img src="${resolveDriveImage(m.photo_url, m.full_name)}" alt="${m.full_name}" class="w-12 h-12 rounded-full object-cover border border-slate-200" />
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm truncate">${m.full_name}</h3>
+                <p class="text-xs text-emerald-700 font-semibold">${m.role_type}</p>
+              </div>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1 border-t border-slate-100 pt-3">
+              <p><strong>Dept:</strong> ${m.department} (${m.session})</p>
+              <p><strong>Affiliation:</strong> ${m.current_org || 'N/A'}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-2 border-t border-slate-100">
+            <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-xs font-extrabold">🩸 ${m.blood_group || 'N/A'}</span>
+            ${m.social_link ? `<a href="${m.social_link}" target="_blank" class="text-xs font-semibold text-slate-600 hover:text-emerald-700">Connect ↗</a>` : ''}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterAdmission(unit) {
+      state.admUnit = unit;
+      document.querySelectorAll(".adm-tab").forEach(btn => {
+        const active = btn.textContent.includes(unit) || (unit === "ALL" && btn.textContent.includes("All"));
+        btn.className = active ? "adm-tab px-3.5 py-1.5 rounded-lg border text-xs font-semibold tab-active" : "adm-tab px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold";
+      });
+      renderAdmission();
+    }
+
+    function renderAdmission() {
+      const list = state.admission_prep.filter(a => state.admUnit === "ALL" || a.unit === state.admUnit);
+      document.getElementById("admission-grid").innerHTML = list.map(a => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">${a.unit}</span>
+              <span class="text-xs text-slate-500 font-medium">• ${a.resource_type}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">${a.title}</h3>
+            <p class="text-sm text-slate-600">${a.description}</p>
+          </div>
+          <a href="${a.file_url}" target="_blank" class="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-800 transition">
+            Download / Open Resource ↓
+          </a>
+        </div>
+      `).join("");
+    }
+
+    function renderVideos() {
+      document.getElementById("videos-grid").innerHTML = state.videos.map(v => `
+        <div onclick="openVideo('${v.youtube_id}')" class="group cursor-pointer rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md transition">
+          <div class="relative aspect-video bg-slate-900">
+            <img src="https://img.youtube.com/vi/${v.youtube_id}/hqdefault.jpg" alt="${v.title}" class="w-full h-full object-cover group-hover:opacity-85 transition" />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">▶</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <span class="text-xs font-bold text-emerald-700">${v.category}</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-0.5">${v.title}</h4>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openVideo(id) {
+      document.getElementById("video-frame").src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      document.getElementById("video-modal").classList.remove("hidden");
+    }
+    function closeVideo() {
+      document.getElementById("video-frame").src = "";
+      document.getElementById("video-modal").classList.add("hidden");
+    }
+
+    function renderAnalytics() {
+      const countBy = (key) => state.members.reduce((acc, m) => {
+        const val = m[key] || "Other";
+        acc[val] = (acc[val] || 0) + 1;
+        return acc;
+      }, {});
+
+      const deptCounts = countBy("department");
+      new Chart(document.getElementById("deptChart"), {
+        type: "doughnut",
+        data: {
+          labels: Object.keys(deptCounts),
+          datasets: [{ data: Object.values(deptCounts), backgroundColor: ["#065f46", "#0d9488", "#f59e0b", "#3b82f6", "#8b5cf6", "#ec4899"] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      const bloodCounts = countBy("blood_group");
+      new Chart(document.getElementById("bloodChart"), {
+        type: "bar",
+        data: {
+          labels: Object.keys(bloodCounts),
+          datasets: [{ label: "Registered Donors", data: Object.values(bloodCounts), backgroundColor: "#e11d48", borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+    }
+
+    async function init() {
+      document.getElementById("member-form-btn").href = CONFIG.MEMBER_FORM_URL;
+      document.getElementById("member-form-btn-2").href = CONFIG.MEMBER_FORM_URL;
+
+      const [members, events, updates, admission_prep, videos] = await Promise.all([
+        loadTab("members"), loadTab("events"), loadTab("updates"), loadTab("admission_prep"), loadTab("videos")
+      ]);
+
+      state.members = members.filter(m => String(m.approved).toUpperCase() === "TRUE");
+      state.events = events;
+      state.updates = updates;
+      state.admission_prep = admission_prep;
+      state.videos = videos;
+
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("stat-total-members").textContent = state.members.length;
+      document.getElementById("stat-alumni-count").textContent = state.members.filter(m => m.role_type === "Alumni").length;
+      document.getElementById("stat-upcoming-events").textContent = state.events.filter(e => e.event_date >= today).length;
+      document.getElementById("stat-prep-count").textContent = state.admission_prep.length;
+
+      populateSessions();
+      renderHomePreviews();
+      renderUpdates();
+      renderEvents();
+      renderMembers();
+      renderAdmission();
+      renderVideos();
+
+      ["search-member", "filter-role", "filter-session", "filter-blood"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderMembers);
+      });
+
+      // Open direct hash URL if visited (e.g., #admission)
+      const initialPage = window.location.hash.replace("#", "") || "home";
+      navigate(initialPage);
+    }
+
+    init();
+  </script>
+</body>
+</html>
