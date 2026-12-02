@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>RUSAB Exam Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div><p class="eyebrow">RUSAB · ADMISSION HUB</p><h1>Exam administration</h1><p class="muted">Manage question sets, questions and pilot results.</p></div><button id="logout" class="button ghost hidden">Sign out</button></header>
+    <section id="login-panel" class="panel login"><h2>Administrator sign in</h2><p class="muted">Use the administrator password configured as a Worker secret.</p><form id="login-form"><label>Password<input type="password" id="password" required autocomplete="current-password"></label><button class="button" type="submit">Sign in</button><p id="login-error" class="error" role="status"></p></form></section>
+    <section id="app-panel" class="hidden">
+      <nav class="tabs"><button data-tab="sets" class="active">Exam sets</button><button data-tab="questions">Question bank</button><button data-tab="results">Results</button></nav>
+      <section id="tab-sets" class="panel tab-content">
+        <div class="section-head"><div><h2>Exam sets</h2><p class="muted">Create a small unpublished test set first. Publish only after checking its questions.</p></div><button id="new-set" class="button">New exam set</button></div>
+        <form id="set-form" class="form-grid hidden">
+          <input type="hidden" id="set-id"><label>Title<input id="set-title" required maxlength="160"></label><label>Bangla title<input id="set-title-bn" maxlength="160"></label>
+          <label>Unit / category<input id="set-unit" maxlength="30" placeholder="A / B / C"></label><label>Duration (minutes)<input id="set-duration" type="number" min="1" max="240" value="10" required></label>
+          <label>Marks per question<input id="set-marks" type="number" step="0.25" value="1"></label><label>Negative marks<input id="set-negative" type="number" step="0.25" min="0" value="0"></label>
+          <label>Question limit<input id="set-limit" type="number" min="1" max="200" value="5"></label><label class="check"><input id="set-published" type="checkbox"> Published / visible to students</label>
+          <label class="check"><input id="set-review" type="checkbox" checked> Allow answer review after submission</label>
+          <div class="actions"><button class="button" type="submit">Save exam set</button><button id="cancel-set" class="button ghost" type="button">Cancel</button></div>
+        </form><div id="sets-list" class="list"></div>
+      </section>
+      <section id="tab-questions" class="panel tab-content hidden">
+        <div class="section-head"><div><h2>Question bank</h2><p class="muted">Use A, B, C and D option keys. Correct answers remain private until submission.</p></div></div>
+        <form id="question-form" class="form-grid">
+          <input type="hidden" id="question-id"><label class="wide">Exam set<select id="question-set" required></select></label>
+          <label class="wide">Question (English)<textarea id="question-text" required rows="3"></textarea></label><label class="wide">Question (Bangla, optional)<textarea id="question-bn" rows="2"></textarea></label>
+          <label>Option A<input id="option-a" required></label><label>Option B<input id="option-b" required></label><label>Option C<input id="option-c"></label><label>Option D<input id="option-d"></label>
+          <label>Correct option<select id="correct-option"><option>A</option><option>B</option><option>C</option><option>D</option></select></label><label>Difficulty<select id="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
+          <label class="wide">Explanation (optional)<textarea id="explanation" rows="2"></textarea></label><label class="wide">Image URL (optional)<input id="image-url" type="url"></label>
+          <label class="check"><input id="question-published" type="checkbox"> Publish this question</label>
+          <div class="actions"><button class="button" type="submit">Save question</button><button id="reset-question" class="button ghost" type="button">Clear</button></div>
+        </form><div id="questions-list" class="list"></div>
+      </section>
+      <section id="tab-results" class="panel tab-content hidden"><div class="section-head"><div><h2>Exam attempts</h2><p class="muted">Candidate details are private. Do not export or publish phone numbers.</p></div><button id="refresh-results" class="button ghost">Refresh</button></div><div id="results-list" class="list"></div></section>
+      <p id="app-message" class="message" role="status"></p>
+    </section>
+    <footer>RUSAB · Development pilot · Do not use for high-stakes examinations until load and security testing is complete.</footer>
+  </main>
+  <script src="config.js"></script><script src="admin.js"></script>
+</body></html>

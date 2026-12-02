@@ -1,0 +1,15 @@
+name = "rusab-exam-api"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
+
+[vars]
+# Replace with your deployed website origin(s), comma-separated.
+ALLOWED_ORIGINS = "https://rusab.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rusab-exams"
+database_id = "e3ef027f-88a8-46a9-b73a-1fe040947c5d"
+
+[observability]
+enabled = true

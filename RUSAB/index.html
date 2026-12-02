@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajshahi University Students' Association of Bhairab (RUSAB)</title>
+  <meta name="description" content="Rajshahi University Students' Association of Bhairab (RUSAB) — Est. 2017. An organisation of University students from Bhairab in Rajshahi (RU & RUET)." />
+  <link rel="icon" type="image/png" href="rusab-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=13" />
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- STICKY TOP NAVBAR (Transparent over 100vh Home Hero, Solid Deep Petrol #06324d on Sub-pages) -->
+  <div id="nav-wrapper" class="sticky top-0 z-40 px-3 sm:px-6 lg:px-8 pt-3 pb-2 pointer-events-none transition-all duration-200">
+    <header id="main-header" class="pointer-events-auto max-w-7xl mx-auto bg-[#06324d] text-white rounded-2xl border border-white/15 shadow-lg transition-all duration-200">
+      <div class="px-4 sm:px-6 flex items-center justify-between min-h-[4.25rem] py-2 gap-3">
+        <a href="#home" class="flex items-center gap-3 min-w-0 max-w-xs sm:max-w-sm lg:max-w-md">
+          <img id="nav-logo" src="rusab-logo.png"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='rusab-logo.jpg';}"
+               alt="RUSAB Logo"
+               class="w-11 h-11 rounded-full object-contain bg-white p-0.5 border-2 border-amber-400/80 shrink-0" />
+          <span id="nav-site-name" class="font-extrabold text-xs sm:text-sm leading-tight text-white line-clamp-2">Rajshahi University Students' Association of Bhairab (RUSAB)</span>
+        </a>
+
+        <!-- Primary desktop navigation -->
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-4 text-sm font-medium text-slate-200 h-12 shrink-0">
+          <a href="#home" data-nav="home" data-i18n="nav_home" class="nav-link h-full flex items-center hover:text-amber-400 transition"></a>
+          <a href="#about" data-nav="about" data-i18n="btn_about" class="nav-link h-full flex items-center hover:text-amber-400 transition"></a>
+          <a href="#directory" data-nav="directory" data-i18n="nav_directory" class="nav-link h-full flex items-center hover:text-amber-400 transition"></a>
+          <a href="#events" data-nav="events" data-i18n="nav_events" class="nav-link h-full flex items-center hover:text-amber-400 transition"></a>
+          <a href="#publication" data-nav="publication" data-i18n="nav_publication" class="nav-link h-full flex items-center hover:text-amber-400 transition"></a>
+          <a href="#about/contact" data-nav="about" class="nav-link h-full flex items-center hover:text-amber-400 transition">Contact Us</a>
+          <a href="#admission" data-nav="admission" data-i18n="nav_admission" class="nav-link h-full flex items-center hover:text-amber-400 transition"></a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="lang-toggle" class="px-3 py-1.5 rounded-xl border border-white/25 bg-white/10 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition"></button>
+          <button type="button" id="menu-button" data-i18n-label="menu" aria-expanded="false" class="xl:hidden p-2 px-3 rounded-xl border border-white/25 text-white font-bold">☰</button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden xl:hidden border-t border-white/10 px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium text-slate-100">
+        <a href="#home" data-nav="home" data-i18n="nav_home" class="nav-link py-2 px-2.5 rounded-lg hover:bg-white/10"></a>
+        <a href="#about" data-nav="about" data-i18n="btn_about" class="nav-link py-2 px-2.5 rounded-lg hover:bg-white/10"></a>
+        <a href="#directory" data-nav="directory" data-i18n="nav_directory" class="nav-link py-2 px-2.5 rounded-lg hover:bg-white/10"></a>
+        <a href="#events" data-nav="events" data-i18n="nav_events" class="nav-link py-2 px-2.5 rounded-lg hover:bg-white/10"></a>
+        <a href="#publication" data-nav="publication" data-i18n="nav_publication" class="nav-link py-2 px-2.5 rounded-lg hover:bg-white/10"></a>
+        <a href="#about/contact" data-nav="about" class="nav-link py-2 px-2.5 rounded-lg hover:bg-white/10">Contact Us</a>
+        <a href="#admission" data-nav="admission" data-i18n="nav_admission" class="nav-link py-2 px-2.5 rounded-lg hover:bg-white/10"></a>
+      </nav>
+    </header>
+  </div>
+
+  <main class="flex-grow">
+
+    <!-- HOME -->
+    <section id="page-home" class="page-view">
+      <div id="home-urgent" class="relative z-30 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8"></div>
+
+      <!-- 100% SCREEN FULL-BLEED HERO WITH BLENDED SLIDESHOW & FLOATING STATS -->
+      <div class="relative w-full min-h-screen lg:h-screen -mt-[5.25rem] pt-[5.75rem] flex flex-col justify-between bg-[#06324d] text-white overflow-hidden">
+        <!-- Auto-fading background photos -->
+        <div id="home-hero-bg" class="absolute inset-0 pointer-events-none"></div>
+        <!-- Deep Petrol-to-Teal Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#06324d]/75 via-[#083c5c]/65 to-[#06324d]/85 pointer-events-none"></div>
+
+        <!-- Middle Hero Content (Left Copy + Right Square Admission Card) -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-5 lg:py-0">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left min-w-0 space-y-3.5">
+              <p data-i18n="hero_kicker" class="inline-block max-w-full px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-400 text-[11px] font-bold tracking-wider uppercase break-words"></p>
+              <h1 id="site-name" class="text-2xl sm:text-4xl lg:text-[2.55rem] font-extrabold tracking-tight leading-[1.16] text-white break-words"></h1>
+              <p data-i18n="hero_text" class="text-sky-100/95 max-w-2xl mx-auto lg:mx-0 leading-relaxed text-xs sm:text-base break-words"></p>
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <a href="#about" data-i18n="btn_about" class="btn-light !py-2 !px-4 !text-xs sm:!text-sm !bg-white/15 !text-white !border-white/35 backdrop-blur-sm hover:!bg-white/25"></a>
+                <a data-member-form target="_blank" rel="noopener" data-i18n="nav_join" class="btn-gold !py-2 !px-4 !text-xs sm:!text-sm"></a>
+              </div>
+              <div id="home-hero-dots" class="flex items-center justify-center lg:justify-start gap-2 pt-1"></div>
+            </div>
+            <div id="home-admission" class="lg:col-span-5 min-w-0 w-full"></div>
+          </div>
+        </div>
+
+        <!-- Floating Glass Quick Stats Inside Bottom of 100vh Hero -->
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-7 shrink-0">
+          <div id="home-stats" class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl px-4 py-3.5 sm:py-4 grid grid-cols-3 divide-x divide-white/15 text-center"></div>
+        </div>
+      </div>
+
+      <!-- DIRECTLY BELOW 100vh HERO: 3 PARALLEL QUICK TOOLS + NOTICE/EVENTS + SUPPORT US -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 space-y-10">
+        <!-- 3 PARALLEL QUICK TOOLS -->
+        <div class="grid md:grid-cols-3 gap-5">
+          <a href="#admission" class="card border-b-4 border-b-amber-400 hover:border-[#0d527a] transition flex items-start gap-4 group">
+            <span class="text-3xl shrink-0 bg-amber-50 p-2.5 rounded-xl border border-amber-200/70">🎓</span>
+            <div>
+              <h2 data-i18n="qt_adm_title" class="font-extrabold text-base text-[#06324d] group-hover:text-[#0d527a]"></h2>
+              <p data-i18n="qt_adm_desc" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"></p>
+            </div>
+          </a>
+          <a href="#directory" class="card border-b-4 border-b-[#0d527a] hover:border-amber-400 transition flex items-start gap-4 group">
+            <span class="text-3xl shrink-0 bg-sky-50 p-2.5 rounded-xl border border-sky-200/70">👥</span>
+            <div>
+              <h2 data-i18n="qt_dir_title" class="font-extrabold text-base text-[#06324d] group-hover:text-[#0d527a]"></h2>
+              <p data-i18n="qt_dir_desc" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"></p>
+            </div>
+          </a>
+          <a href="#about/contact" class="card border-b-4 border-b-rose-500 hover:border-[#0d527a] transition flex items-start gap-4 group">
+            <span class="text-3xl shrink-0 bg-rose-50 p-2.5 rounded-xl border border-rose-200/70">🤝</span>
+            <div>
+              <h2 data-i18n="qt_help_title" class="font-extrabold text-base text-[#06324d] group-hover:text-[#0d527a]"></h2>
+              <p data-i18n="qt_help_desc" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"></p>
+            </div>
+          </a>
+        </div>
+
+        <!-- NOTICE & UPCOMING EVENTS (2 SEPARATE PARALLEL BLOCKS) -->
+        <div class="grid lg:grid-cols-2 gap-6 items-stretch">
+          <div class="card flex flex-col justify-between border-t-4 border-t-[#0d527a]">
+            <div>
+              <div class="flex items-center justify-between mb-4 gap-3">
+                <h2 data-i18n="recent_notices" class="text-lg sm:text-xl font-extrabold text-[#06324d]"></h2>
+                <a href="#publication/notices" data-i18n="view_all" class="text-xs sm:text-sm font-bold text-[#0b476b] hover:text-amber-700 hover:underline"></a>
+              </div>
+              <div id="home-updates" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <div class="card flex flex-col justify-between border-t-4 border-t-amber-400">
+            <div>
+              <div class="flex items-center justify-between mb-4 gap-3">
+                <h2 data-i18n="next_event" class="text-lg sm:text-xl font-extrabold text-[#06324d]"></h2>
+                <a href="#events" data-i18n="view_all" class="text-xs sm:text-sm font-bold text-[#0b476b] hover:text-amber-700 hover:underline"></a>
+              </div>
+              <div id="home-event"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUPPORT US SECTION (CLEAN REDIRECT BANNER) -->
+        <div class="rounded-2xl bg-gradient-to-r from-[#06324d] to-[#0d527a] text-white p-6 sm:p-7 border-l-8 border-amber-400 shadow-md flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">SUPPORT & MENTORSHIP</span>
+            <h2 data-i18n="support_title" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5"></h2>
+            <p data-i18n="support_text" class="text-sm text-sky-100 mt-1 max-w-2xl"></p>
+          </div>
+          <a href="#donate" data-i18n="support_cta" class="btn-gold shrink-0"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSION HUB (RU & RUET) — FULL-PAGE SUBTLE BACKGROUND -->
+    <section id="page-admission" class="page-view relative min-h-screen overflow-hidden">
+      <div id="adm-page-bg" class="absolute inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-slate-100/85 pointer-events-none z-0" aria-hidden="true"></div>
+
+      <div class="page-wrap relative z-10">
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#06324d] to-[#0d527a] text-white p-6 sm:p-8 mb-6 shadow-sm">
+          <div class="relative z-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">RUSAB ADMISSION HUB</span>
+            <h1 data-i18n="adm_title" class="text-2xl sm:text-3xl font-extrabold text-white mt-1"></h1>
+            <p data-i18n="adm_sub" class="text-sky-100/95 text-sm mt-1.5 max-w-3xl"></p>
+          </div>
+        </div>
+
+      <!-- UNIVERSITY SWITCHER: RU vs RUET -->
+      <div id="uni-switcher" class="flex flex-wrap gap-3 mb-5"></div>
+
+      <div class="tabs" data-tabs="admission">
+        <a href="#admission/profile" data-tab="profile" data-i18n="tab_profile"></a>
+        <a href="#admission/info" data-tab="info" data-i18n="tab_info"></a>
+        <a href="#admission/dates" data-tab="dates" data-i18n="tab_dates"></a>
+        <a href="#admission/check" data-tab="check" data-i18n="tab_check"></a>
+        <a href="#admission/results" data-tab="results" data-i18n="tab_results"></a>
+        <a href="#admission/papers" data-tab="papers" data-i18n="tab_papers"></a>
+        <a href="#admission/practice" data-tab="practice" data-i18n="tab_practice"></a>
+        <a href="#admission/live" data-tab="live" data-i18n="tab_live"></a>
+      </div>
+
+      <!-- Keep panel DOM order aligned with the Admission Hub tab order. -->
+      <div data-panel="profile" id="adm-profile"></div>
+      <div data-panel="info" id="adm-info"></div>
+      <div data-panel="dates" id="adm-dates"></div>
+
+      <div data-panel="check" class="max-w-2xl">
+        <h2 id="check-title" class="text-xl font-bold text-[#06324d]"></h2>
+        <p id="check-sub" class="page-sub"></p>
+        <form id="check-form" class="card grid sm:grid-cols-2 gap-4" novalidate>
+          <label class="field"><span data-i18n="hsc_group"></span><select name="group" id="check-group"></select></label>
+          <label class="field"><span data-i18n="hsc_year"></span><select name="year" id="check-year"></select></label>
+          <label class="field"><span data-i18n="ssc_gpa"></span><input name="ssc" inputmode="decimal" autocomplete="off" placeholder="5.00" /></label>
+          <label class="field"><span data-i18n="hsc_gpa"></span><input name="hsc" inputmode="decimal" autocomplete="off" placeholder="5.00" /></label>
+          <button type="submit" data-i18n="check_btn" class="btn-primary sm:col-span-2"></button>
+        </form>
+        <div id="check-result" class="mt-4" role="status"></div>
+      </div>
+
+      <div data-panel="results">
+        <p id="results-sub" class="page-sub"></p>
+        <div class="flex flex-wrap gap-3 mb-4">
+          <select id="res-unit" class="input w-auto"></select>
+          <select id="res-dept" class="input w-auto max-w-full"></select>
+          <select id="res-metric" class="input w-auto"></select>
+        </div>
+        <div id="res-chart-box" class="card mb-4"><div class="h-72"><canvas id="res-chart"></canvas></div></div>
+        <div id="res-table"></div>
+      </div>
+
+      <div data-panel="papers">
+        <h2 id="papers-title" class="text-xl font-bold mb-3 text-[#06324d]"></h2>
+        <div class="flex flex-wrap gap-3 mb-4">
+          <select id="paper-unit" class="input w-auto"></select>
+          <select id="paper-year" class="input w-auto"></select>
+        </div>
+        <div id="papers-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <h2 id="resources-title" class="text-xl font-bold mt-10 mb-3 text-[#06324d]"></h2>
+        <div id="resources-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+        <div data-panel="practice" id="exam-root"></div>
+        <div data-panel="live" id="live-root"></div>
+      </div>
+    </section>
+
+    <!-- EVENTS & NEWS: Notices, upcoming/past events and event photo gallery -->
+    <section id="page-events" class="page-view page-wrap">
+      <h1 data-i18n="events_title" class="page-title mb-4"></h1>
+      <div id="event-toolbar" class="tabs" aria-label="Event sections"></div>
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div id="calendar-column" class="lg:col-span-5"><div id="calendar" class="card"></div></div>
+        <div id="event-list-column" class="lg:col-span-7"><div id="events-list" class="grid md:grid-cols-2 gap-5"></div></div>
+      </div>
+    </section>
+
+    <!-- MEMBERS DIRECTORY -->
+    <section id="page-directory" class="page-view page-wrap">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 data-i18n="dir_title" class="page-title"></h1>
+          <p data-i18n="dir_sub" class="text-slate-500 text-sm"></p>
+        </div>
+        <a data-member-form target="_blank" rel="noopener" class="btn-primary">+ <span data-i18n="add_profile"></span></a>
+      </div>
+      <div class="card mb-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <input id="search-member" type="search" data-i18n-placeholder="search_member" class="input lg:col-span-2" />
+        <select id="filter-role" class="input"></select>
+        <select id="filter-session" class="input"></select>
+        <select id="filter-blood" class="input"></select>
+      </div>
+      <p id="member-count" class="text-xs text-slate-500 mb-3"></p>
+      <div id="members-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="text-center mt-5"><button type="button" id="member-more" data-i18n="show_more" class="btn-light hidden"></button></div>
+      <div class="grid lg:grid-cols-3 gap-6 mt-12">
+        <div class="card"><h2 data-i18n="chart_dept" class="font-bold mb-4 text-[#06324d]"></h2><div class="h-80"><canvas id="dept-chart"></canvas></div></div>
+        <div class="card"><h2 data-i18n="chart_session" class="font-bold mb-4 text-[#06324d]"></h2><div class="h-80"><canvas id="session-chart"></canvas></div></div>
+        <div class="card"><h2 data-i18n="chart_blood" class="font-bold mb-4 text-[#06324d]"></h2><div class="h-80"><canvas id="blood-chart"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- PUBLICATION: social/video media only; notices live under Events & News -->
+    <section id="page-publication" class="page-view page-wrap">
+      <h1 data-i18n="news_title" class="page-title mb-4"></h1>
+      <div class="tabs" data-tabs="publication">
+        <a href="#publication/youtube" data-tab="youtube" data-i18n="tab_youtube"></a>
+        <a href="#publication/facebook_video" data-tab="facebook_video" data-i18n="tab_facebook_video"></a>
+        <a href="#publication/facebook_post" data-tab="facebook_post" data-i18n="tab_facebook_post"></a>
+      </div>
+      <div id="media-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ABOUT + CONTACT / HELPDESK — FULL-VISIBILITY ZIG-ZAG PHOTO & TEXT SHOWCASE -->
+    <section id="page-about" class="page-view page-wrap space-y-12">
+      <!-- Top Header Banner -->
+      <div class="relative overflow-hidden bg-gradient-to-r from-[#06324d] to-[#0d527a] text-white rounded-3xl p-8 sm:p-12 shadow-lg">
+        <div id="about-hero-bg" class="absolute inset-0 pointer-events-none"></div>
+        <div class="relative z-10">
+          <span data-i18n="about_badge" class="inline-block px-3.5 py-1 rounded-full bg-amber-400 text-[#06324d] text-xs font-extrabold uppercase mb-3"></span>
+          <h1 data-i18n="about_title" class="text-3xl sm:text-4xl font-extrabold text-white"></h1>
+          <p data-i18n="about_text" class="text-sky-100 mt-4 leading-relaxed max-w-4xl text-base"></p>
+        </div>
+      </div>
+
+      <!-- FULL-VISIBILITY ALTERNATING IMAGE & TEXT SHOWCASE (ZIG-ZAG LAYOUT) -->
+      <div id="about-showcase" class="space-y-8"></div>
+
+      <!-- MISSION & VISION -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card border-t-4 border-t-amber-400 bg-amber-50/40">
+          <h2 class="font-extrabold text-xl text-[#06324d] mb-2">🎯 <span data-i18n="mission_title"></span></h2>
+          <p data-i18n="mission_text" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+        <div class="card border-t-4 border-t-[#0b476b] bg-sky-50/40">
+          <h2 class="font-extrabold text-xl text-[#06324d] mb-2">🔭 <span data-i18n="vision_title"></span></h2>
+          <p data-i18n="vision_text" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- LOGO SYMBOLISM DISCUSSION SHOWCASE -->
+      <div id="logo-discussion-card" class="card grid lg:grid-cols-12 gap-6 items-center border-l-4 border-l-amber-400">
+        <div class="lg:col-span-5 space-y-2">
+          <span class="badge bg-amber-100 text-amber-900">RUSAB EMBLEM</span>
+          <h2 data-i18n="logo_meaning_title" class="text-2xl font-extrabold text-[#06324d]"></h2>
+          <p data-i18n="logo_meaning_sub" class="text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-3 flex justify-center">
+          <img id="logo-discussion-img" src="rusab-logo-discussion.jpg"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='rusab logo discussion.jpg';}else{document.getElementById('logo-discussion-card').style.display='none';}"
+               alt="RUSAB Logo Symbolism" class="max-h-96 w-auto rounded-xl object-contain" />
+        </div>
+      </div>
+
+      <!-- 3 CORE PILLARS -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card"><h2 class="font-bold text-lg text-[#06324d] mb-2">🎓 <span data-i18n="card1_title"></span></h2><p data-i18n="card1_text" class="text-sm text-slate-600"></p></div>
+        <div class="card"><h2 class="font-bold text-lg text-[#06324d] mb-2">🤝 <span data-i18n="card2_title"></span></h2><p data-i18n="card2_text" class="text-sm text-slate-600"></p></div>
+        <div class="card"><h2 class="font-bold text-lg text-[#06324d] mb-2">🩸 <span data-i18n="card3_title"></span></h2><p data-i18n="card3_text" class="text-sm text-slate-600"></p></div>
+      </div>
+
+      <!-- CONTACT US & STUDENT HELPDESK -->
+      <div id="contact">
+        <h2 data-i18n="contact_title" class="text-2xl font-extrabold text-[#06324d]"></h2>
+        <p data-i18n="contact_sub" class="page-sub"></p>
+        <div class="card grid md:grid-cols-5 gap-8">
+          <div id="contact-info" class="md:col-span-2 space-y-4 text-sm text-slate-600 break-words"></div>
+          <form id="contact-form" class="md:col-span-3 space-y-4">
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+            <input type="text" name="name" required data-i18n-placeholder="f_name" class="input" />
+            <input type="email" name="email" required data-i18n-placeholder="f_email" class="input" />
+            <textarea name="message" rows="4" required data-i18n-placeholder="f_message" class="input"></textarea>
+            <button type="submit" data-i18n="send" class="btn-primary w-full"></button>
+            <p id="contact-status" class="text-sm text-slate-600" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT US (MENTORSHIP + FINANCIAL CONTRIBUTION) -->
+    <section id="page-donate" class="page-view page-wrap space-y-8">
+      <div class="rounded-2xl bg-gradient-to-r from-[#06324d] to-[#0d527a] text-white p-6 sm:p-8 shadow-sm border-l-8 border-amber-400">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">SUPPORT & MENTORSHIP</span>
+        <h1 data-i18n="donate_title" class="text-2xl sm:text-3xl font-extrabold text-white mt-1"></h1>
+        <p data-i18n="donate_sub" class="text-sky-100/90 text-sm mt-1.5 max-w-3xl"></p>
+      </div>
+
+      <!-- 3 WAYS TO SUPPORT US -->
+      <div>
+        <h2 data-i18n="mentor_sec_title" class="text-xl font-bold mb-3 text-[#06324d]"></h2>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="card border-t-4 border-t-amber-400 flex flex-col justify-between gap-4">
+            <div>
+              <span class="badge bg-amber-100 text-amber-900">ADMISSION SUPPORT</span>
+              <h3 class="font-extrabold text-lg text-[#06324d] mt-2">🎓 <span data-i18n="sup_card1_title"></span></h3>
+              <p data-i18n="mentor_adm_detail" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+            </div>
+            <a href="#about/contact" data-i18n="btn_be_mentor" class="btn-primary self-start"></a>
+          </div>
+          <div class="card border-t-4 border-t-[#0d527a] flex flex-col justify-between gap-4">
+            <div>
+              <span class="badge bg-blue-100 text-[#06324d]">ALUMNI & SENIORS</span>
+              <h3 class="font-extrabold text-lg text-[#06324d] mt-2">💼 <span data-i18n="sup_card2_title"></span></h3>
+              <p data-i18n="mentor_career_detail" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+            </div>
+            <a href="#about/contact" data-i18n="btn_be_mentor" class="btn-primary self-start"></a>
+          </div>
+          <div class="card border-t-4 border-t-rose-500 flex flex-col justify-between gap-4">
+            <div>
+              <span class="badge bg-rose-100 text-rose-800">WELFARE FUND</span>
+              <h3 class="font-extrabold text-lg text-[#06324d] mt-2">💛 <span data-i18n="sup_card3_title"></span></h3>
+              <p data-i18n="sup_card3_text" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+            </div>
+            <button type="button" class="btn-gold self-start" aria-label="Financial contribution information">↓ <span data-i18n="mfs_title"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINANCIAL CONTRIBUTION -->
+      <div id="donate-accounts"><div id="donate-body"></div></div>
+    </section>
+  </main>
+
+  <!-- DARK OXFORD/PETROL NAVY FOOTER (#06324d) -->
+  <footer id="footer" class="bg-[#06324d] text-slate-200 text-sm border-t border-white/10"></footer>
+
+  <!-- MEMBER DETAILS MODAL (separate from the video/PDF viewer below) -->
+  <div id="member-modal" class="fixed inset-0 z-[60] hidden bg-black/75 items-center justify-center p-3 sm:p-6"
+       role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
+    <div class="bg-white rounded-2xl overflow-hidden w-full max-w-2xl max-h-[90vh] relative shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-[#06324d] text-white">
+        <h2 id="member-modal-title" class="font-bold text-base sm:text-lg">Member details</h2>
+        <button type="button" id="member-modal-close" aria-label="Close member details"
+                class="bg-white/20 hover:bg-white/40 text-white rounded-full w-9 h-9 font-bold shrink-0">✕</button>
+      </div>
+      <div id="member-modal-content" class="p-4 sm:p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/80 items-center justify-center p-3" role="dialog" aria-modal="true">
+    <div id="modal-box" class="bg-white rounded-2xl overflow-hidden w-full max-w-3xl relative shadow-2xl flex flex-col">
+      <div class="flex justify-end p-2 bg-[#06324d]"><button type="button" id="modal-close" data-i18n-label="close" class="bg-white/20 hover:bg-white/40 text-white rounded-full w-8 h-8 font-bold">✕</button></div>
+      <iframe id="modal-frame" title="viewer" class="w-full bg-black" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script src="config.js?v=13"></script>
+  <script src="lang.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script src="admission.js?v=13"></script>
+  <script src="exam.js?v=13"></script>
+  <script>start();</script>
+</body>
+</html>
